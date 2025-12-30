@@ -15,12 +15,32 @@
   }
 
   @keyframes glow {
-    0%   { text-shadow: 0 0 6px rgba(168,85,247,.4); }
-    50%  { text-shadow: 0 0 20px rgba(168,85,247,.9); }
-    100% { text-shadow: 0 0 6px rgba(168,85,247,.4); }
+    0%,100% { text-shadow: 0 0 6px rgba(168,85,247,.4); }
+    50% { text-shadow: 0 0 20px rgba(168,85,247,.9); }
   }
-
   .neon { animation: glow 3s ease-in-out infinite; }
+
+  nav a {
+    margin: 0 0.75rem;
+    font-weight: 600;
+    color: #a855f7;
+    text-decoration: none;
+  }
+  nav a:hover { text-decoration: underline; }
+
+  .btn {
+    display: block;
+    padding: 0.85rem 1.6rem;
+    border-radius: 14px;
+    font-weight: 600;
+    text-align: center;
+    transition: .25s ease;
+    margin: 0.5rem auto;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255,255,255,.35);
+  }
 
   .card {
     background: rgba(255,255,255,0.05);
@@ -32,126 +52,131 @@
     margin: 2rem auto;
     max-width: 500px;
     text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 60px rgba(168,85,247,0.5);
   }
 
-  .btn {
-    display: block;
-    padding: 0.85rem 1.6rem;
-    border-radius: 14px;
-    font-weight: 600;
-    text-align: center;
-    transition: .25s ease;
-    margin: 0.5rem auto;
+  /* ロゴ中サイズ */
+  .logo-main {
+    max-width: 120px;
+    width: 25vw;
+    margin-bottom: 1rem;
+    pointer-events: none;
   }
 
-  .btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 20px rgba(255,255,255,.35);
-  }
-
-  img.character {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    margin-right: 0.75rem;
-    box-shadow: 0 0 15px rgba(168,85,247,0.4);
-  }
-
-  .text-small {
-    font-size: 0.875rem;
-  }
+  .text-small { font-size: 0.875rem; }
 </style>
 </head>
 <body>
 
-<!-- HERO -->
-<div class="card">
-  <div class="flex justify-center items-center mb-4">
-    <img src="logo-character.png" alt="Script Hub キャラクター" class="character">
-    <h1 class="text-4xl font-bold neon">SCRIPT HUB</h1>
-  </div>
+<!-- Navigation -->
+<nav class="text-center py-4 bg-gray-900/20 backdrop-blur-md sticky top-0 z-50">
+  <a href="#home">HOME</a>
+  <a href="#scripts">Scripts</a>
+  <a href="#executors">Executors</a>
+  <a href="#tools">External Tools</a>
+  <a href="#powershell">ExecutionPolicy</a>
+</nav>
 
+<!-- HOME -->
+<section id="home" class="card">
+
+  <!-- Logo / Character -->
+  <img
+    src="https://elements-resized.envatousercontent.com/elements-cover-images/14cd16f1-583e-401b-9786-033155c0ba92?w=2038&cf_fit=scale-down&q=85&format=auto&s=17da68c524e21cd97fe101453e403baa237754c5375826fdf1cef6aebeed350c"
+    alt="Site Logo"
+    class="logo-main mx-auto"
+  >
+
+  <h1 class="text-4xl font-bold neon mb-3">SCRIPT HUB</h1>
   <p class="text-gray-300 text-sm mb-4">
     参加するだけでOK。知識がなくても大丈夫。見るだけ・聞くだけでも歓迎。
   </p>
 
-  <a class="btn" style="background:linear-gradient(90deg,#22c55e,#10b981)" href="https://line.me/ti/g2/ctACQKVIXgkV5Hp0U5qESr3dGxIo-cuqx95cuQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank">
+  <a class="btn" style="background:linear-gradient(90deg,#22c55e,#10b981)"
+     href="https://line.me/ti/g2/ctACQKVIXgkV5Hp0U5qESr3dGxIo-cuqx95cuQ"
+     target="_blank">
     LINE オープンチャット
   </a>
-  <a class="btn" style="background:linear-gradient(90deg,#6366f1,#ec4899)" href="https://discord.gg/y3phEYyy" target="_blank">
+
+  <a class="btn" style="background:linear-gradient(90deg,#6366f1,#ec4899)"
+     href="https://discord.gg/y3phEYyy"
+     target="_blank">
     Discord サーバー
   </a>
-</div>
 
-<!-- サイト説明 -->
-<section class="card">
-  <h2 class="text-2xl font-bold text-pink-400 mb-4">このサイトについて</h2>
-  <p class="text-gray-300 leading-relaxed">
-    Script Community Hub は、Roblox スクリプト・Executor・関連ツールに関する情報を整理し、公式風に分かりやすく共有することを目的としたコミュニティポータルです。
-  </p>
   <p class="text-gray-300 leading-relaxed mt-4">
-    特定のツールや機能を推奨・保証するものではなく、各ユーザーが正しい情報に基づいて判断できるよう、中立的な視点で情報をまとめています。
+    Script Community Hub は、情報共有・学習・イベント案内・最新アップデートをまとめる
+    コミュニティポータルです。初心者から上級者まで歓迎します！
   </p>
 </section>
 
-<!-- Executor 情報 -->
-<section class="card">
-  <h2 class="text-2xl font-bold text-pink-400 mb-4">Executor 情報（概要）</h2>
-  <p class="text-gray-300 mb-4">Executor は Lua スクリプトを実行する外部ツールです。対応プラットフォームや機能、安定性はツールごとに異なります。</p>
+<!-- Scripts -->
+<section id="scripts" class="card">
+  <h2 class="text-2xl font-bold text-pink-400 mb-4">Scripts 情報</h2>
+  <div class="space-y-4">
+    <div class="card bg-purple-900/20 hover:bg-purple-800/40">
+      AutoFarm Script - 自動でマネーやアイテムを稼ぐ
+    </div>
+    <div class="card bg-blue-900/20 hover:bg-blue-800/40">
+      ESP / AimBot Script - 敵位置表示・照準補助
+    </div>
+    <div class="card bg-green-900/20 hover:bg-green-800/40">
+      便利機能 Script - 移動速度・ジャンプ高変更
+    </div>
+  </div>
+</section>
 
-  <h3 class="text-xl font-semibold text-purple-300 mb-2">モバイル対応</h3>
-  <ul class="list-disc ml-5 text-gray-300 mb-4">
-    <li>
-      <strong>Delta Executor</strong> (iOS / Android)  
-      <span class="text-small text-gray-400">
-        モバイル環境向けに最適化。アップデート通知は署名切れの可能性があります。更新は数日〜十数時間かかる場合があります。E-sign をインストールして IPA を利用してください。
-        <br>
-        🔗 <a class="underline" href="https://techybuff.com/esign/" target="_blank">E-sign サイト</a>  
-        🔗 <a class="underline" href="https://khoindvn.io.vn/" target="_blank">k-esign サイト</a>  
-        🔗 <a class="underline" href="https://www.mediafire.com/file/i4p17hpjm8q81jc/Delta-2.701.ipa/file?dkey=k8zqi8l2bp5&r=1723" target="_blank">Delta IPA ダウンロード</a>
-      </span>
-    </li>
-    <li>
-      <strong>SkibX / Codex / Arceus X</strong> - モバイル対応で使いやすい Executor
-    </li>
-    <li>
-      <strong>Krnl</strong> - 運営停止中、復活したばかりで整合性に注意。12月中に使用可能になるかは開発者次第です。  
-      🔗 <a class="underline" href="https://krnlexecutor.com/ios-direct-install-guide/#goog_rewarded" target="_blank">Krnl iOS ガイド</a>
-    </li>
-  </ul>
+<!-- Executors -->
+<section id="executors" class="card">
+  <h2 class="text-2xl font-bold text-pink-400 mb-4">Executors 情報</h2>
+  <div class="space-y-4">
+    <div class="card bg-purple-900/20 hover:bg-purple-800/40">Delta (iOS/Android) – モバイル向け、署名注意</div>
+    <div class="card bg-blue-900/20 hover:bg-blue-800/40">Krnl – 運営停止中、復活後は整合性注意</div>
+    <div class="card bg-green-900/20 hover:bg-green-800/40">PC Executors – Xeno, Solara, Swift, Velocity, Potassium, Bunni, Volcano</div>
+  </div>
+</section>
 
-  <h3 class="text-xl font-semibold text-purple-300 mb-2">PC 向け</h3>
+<!-- External Tools -->
+<section id="tools" class="card">
+  <h2 class="text-2xl font-bold text-pink-400 mb-4">External Tools</h2>
+  <div class="space-y-4">
+    <div class="card bg-purple-900/20 hover:bg-purple-800/40">
+      🔗 <a href="https://techybuff.com/esign/" target="_blank" class="underline">E-sign サイト</a>
+    </div>
+    <div class="card bg-blue-900/20 hover:bg-blue-800/40">
+      🔗 <a href="https://khoindvn.io.vn/" target="_blank" class="underline">k-esign サイト</a>
+    </div>
+    <div class="card bg-green-900/20 hover:bg-green-800/40">
+      🔗 <a href="https://www.mediafire.com/file/i4p17hpjm8q81jc/Delta-2.701.ipa/file" target="_blank" class="underline">Delta IPA ダウンロード</a>
+    </div>
+    <div class="card bg-pink-900/20 hover:bg-pink-800/40">
+      🔗 <a href="https://www.kerno.io/?rdt_cid=5693410631450031052&utm_source=reddit" target="_blank" class="underline">Kerno.io</a>
+      <p class="text-gray-300 text-small mt-1">
+        在庫更新用スクリプトの説明、Googleシートへのコピーなど公式説明文
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ExecutionPolicy -->
+<section id="powershell" class="card">
+  <h2 class="text-2xl font-bold text-pink-400 mb-4">ExecutionPolicy バイパス（説明用）</h2>
+  <p class="text-gray-300 leading-relaxed">
+    PowerShell スクリプトを実行できない場合は、管理者として起動し ExecutionPolicy を一時的に変更することで対応できます。一例の手順はこちら：
+  </p>
   <ul class="list-disc ml-5 text-gray-300">
-    <li>Xeno / Solara / Swift / Velocity / Potassium / Bunni / Volcano</li>
-    <li>PC 環境での安定性や拡張性を重視した Executor</li>
+    <li>スタートメニューで PowerShell を検索</li>
+    <li>右クリック → 管理者として実行</li>
+    <li>ローカル管理者資格情報を入力</li>
+    <li><code>Set-ExecutionPolicy RemoteSigned</code> を入力して実行</li>
+    <li>終了後 <code>Set-ExecutionPolicy Restricted</code> に戻す</li>
   </ul>
-</section>
-
-<!-- 外部ツール / バイパス情報 -->
-<section class="card">
-  <h2 class="text-2xl font-bold text-pink-400 mb-4">外部ツール / バイパス情報</h2>
-  <p class="text-gray-300 leading-relaxed">
-    高度なツールやバイパス関連の情報は外部サービスとして提供されています。本サイトは直接実行は行わず、情報提供と公式リンク案内を目的としています。
-  </p>
-  <a class="btn mt-4 inline-block" style="background:linear-gradient(90deg,#a855f7,#ec4899)" href="https://izen.lol" target="_blank">
-    izen.lol（外部ツール情報）
-  </a>
-  <p class="text-small text-gray-400 mt-2">
-    ※ 外部サイトの利用は各自責任で行ってください。
-  </p>
-</section>
-
-<!-- 宣伝 -->
-<section class="card">
-  <h2 class="text-2xl font-bold text-pink-400 mb-4">コミュニティ・宣伝</h2>
-  <p class="text-gray-300 leading-relaxed">
-    Script Community Hub は情報を集めるだけでなく、ユーザー同士が知識を共有できる場所です。
-  </p>
-  <p class="text-gray-300 leading-relaxed mt-4">
-    新作スクリプトや Hub の公開、検証結果の共有、質問・発見など、どんな情報でも歓迎します。
-  </p>
-  <p class="text-gray-300 leading-relaxed mt-4">
-    あなたの参加がコミュニティをさらに価値ある場所にします。みんなで学び、共有し、楽しむことができる場を目指しましょう。
+  <p class="text-gray-300 text-small mt-2">
+    ※ 説明用で、実際のコード提供はありません。自己責任で操作してください。
   </p>
 </section>
 
