@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Script Community Hub</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0b0b0f, #14141c);
+    color: #e5e7eb;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  @keyframes glow {
+    0%   { text-shadow: 0 0 6px rgba(168,85,247,.4); }
+    50%  { text-shadow: 0 0 20px rgba(168,85,247,.9); }
+    100% { text-shadow: 0 0 6px rgba(168,85,247,.4); }
+  }
+
+  .neon { animation: glow 3s ease-in-out infinite; }
+
+  .card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px rgba(168,85,247,0.18);
+    padding: 2.5rem;
+    margin: 2rem auto;
+    max-width: 500px;
+    text-align: center;
+  }
+
+  .btn {
+    display: block;
+    padding: 0.85rem 1.6rem;
+    border-radius: 14px;
+    font-weight: 600;
+    text-align: center;
+    transition: .25s ease;
+    margin: 0.5rem auto;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255,255,255,.35);
+  }
+
+  img.character {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    margin-right: 0.75rem;
+    box-shadow: 0 0 15px rgba(168,85,247,0.4);
+  }
+
+  .text-small {
+    font-size: 0.875rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="card">
+  <div class="flex justify-center items-center mb-4">
+    <img src="logo-character.png" alt="Script Hub キャラクター" class="character">
+    <h1 class="text-4xl font-bold neon">SCRIPT HUB</h1>
+  </div>
+
+  <p class="text-gray-300 text-sm mb-4">
+    参加するだけでOK。知識がなくても大丈夫。見るだけ・聞くだけでも歓迎。
+  </p>
+
+  <a class="btn" style="background:linear-gradient(90deg,#22c55e,#10b981)" href="https://line.me/ti/g2/ctACQKVIXgkV5Hp0U5qESr3dGxIo-cuqx95cuQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank">
+    LINE オープンチャット
+  </a>
+  <a class="btn" style="background:linear-gradient(90deg,#6366f1,#ec4899)" href="https://discord.gg/y3phEYyy" target="_blank">
+    Discord サーバー
+  </a>
+</div>
+
+<!-- サイト説明 -->
+<section class="card">
+  <h2 class="text-2xl font-bold text-pink-400 mb-4">このサイトについて</h2>
+  <p class="text-gray-300 leading-relaxed">
+    Script Community Hub は、Roblox スクリプト・Executor・関連ツールに関する情報を整理し、公式風に分かりやすく共有することを目的としたコミュニティポータルです。
+  </p>
+  <p class="text-gray-300 leading-relaxed mt-4">
+    特定のツールや機能を推奨・保証するものではなく、各ユーザーが正しい情報に基づいて判断できるよう、中立的な視点で情報をまとめています。
+  </p>
+</section>
+
+<!-- Executor 情報 -->
+<section class="card">
+  <h2 class="text-2xl font-bold text-pink-400 mb-4">Executor 情報（概要）</h2>
+  <p class="text-gray-300 mb-4">Executor は Lua スクリプトを実行する外部ツールです。対応プラットフォームや機能、安定性はツールごとに異なります。</p>
+
+  <h3 class="text-xl font-semibold text-purple-300 mb-2">モバイル対応</h3>
+  <ul class="list-disc ml-5 text-gray-300 mb-4">
+    <li>
+      <strong>Delta Executor</strong> (iOS / Android)  
+      <span class="text-small text-gray-400">
+        モバイル環境向けに最適化。アップデート通知は署名切れの可能性があります。更新は数日〜十数時間かかる場合があります。E-sign をインストールして IPA を利用してください。
+        <br>
+        🔗 <a class="underline" href="https://techybuff.com/esign/" target="_blank">E-sign サイト</a>  
+        🔗 <a class="underline" href="https://khoindvn.io.vn/" target="_blank">k-esign サイト</a>  
+        🔗 <a class="underline" href="https://www.mediafire.com/file/i4p17hpjm8q81jc/Delta-2.701.ipa/file?dkey=k8zqi8l2bp5&r=1723" target="_blank">Delta IPA ダウンロード</a>
+      </span>
+    </li>
+    <li>
+      <strong>SkibX / Codex / Arceus X</strong> - モバイル対応で使いやすい Executor
+    </li>
+    <li>
+      <strong>Krnl</strong> - 運営停止中、復活したばかりで整合性に注意。12月中に使用可能になるかは開発者次第です。  
+      🔗 <a class="underline" href="https://krnlexecutor.com/ios-direct-install-guide/#goog_rewarded" target="_blank">Krnl iOS ガイド</a>
+    </li>
+  </ul>
+
+  <h3 class="text-xl font-semibold text-purple-300 mb-2">PC 向け</h3>
+  <ul class="list-disc ml-5 text-gray-300">
+    <li>Xeno / Solara / Swift / Velocity / Potassium / Bunni / Volcano</li>
+    <li>PC 環境での安定性や拡張性を重視した Executor</li>
+  </ul>
+</section>
+
+<!-- 外部ツール / バイパス情報 -->
+<section class="card">
+  <h2 class="text-2xl font-bold text-pink-400 mb-4">外部ツール / バイパス情報</h2>
+  <p class="text-gray-300 leading-relaxed">
+    高度なツールやバイパス関連の情報は外部サービスとして提供されています。本サイトは直接実行は行わず、情報提供と公式リンク案内を目的としています。
+  </p>
+  <a class="btn mt-4 inline-block" style="background:linear-gradient(90deg,#a855f7,#ec4899)" href="https://izen.lol" target="_blank">
+    izen.lol（外部ツール情報）
+  </a>
+  <p class="text-small text-gray-400 mt-2">
+    ※ 外部サイトの利用は各自責任で行ってください。
+  </p>
+</section>
+
+<!-- 宣伝 -->
+<section class="card">
+  <h2 class="text-2xl font-bold text-pink-400 mb-4">コミュニティ・宣伝</h2>
+  <p class="text-gray-300 leading-relaxed">
+    Script Community Hub は情報を集めるだけでなく、ユーザー同士が知識を共有できる場所です。
+  </p>
+  <p class="text-gray-300 leading-relaxed mt-4">
+    新作スクリプトや Hub の公開、検証結果の共有、質問・発見など、どんな情報でも歓迎します。
+  </p>
+  <p class="text-gray-300 leading-relaxed mt-4">
+    あなたの参加がコミュニティをさらに価値ある場所にします。みんなで学び、共有し、楽しむことができる場を目指しましょう。
+  </p>
+</section>
+
+</body>
+</html>
